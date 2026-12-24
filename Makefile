@@ -37,7 +37,7 @@ clean: ## Clean build artifacts and test files
 
 docker-build: ## Build Docker image
 	@echo "Building Docker image..."
-	@cd deployment && docker build -t brix-pizza:latest -f Dockerfile ..
+	@docker build -t brix-pizza:latest .
 	@echo "Docker image built: brix-pizza:latest"
 
 docker-run: ## Run Docker container locally
