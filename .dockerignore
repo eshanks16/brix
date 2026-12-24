@@ -34,3 +34,12 @@ brix-pizza
 # Temporary files
 tmp/
 temp/
+
+# Local binaries and SBOM output
+brix-server
+*.cdx.json
+*.spdx.json
+
+# CI configuration (not needed in image)
+.github/
+.tekton/

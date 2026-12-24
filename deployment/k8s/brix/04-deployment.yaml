@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: brix-pizza
-        image: quay.io/rh-ee-eshanks/brix-pizza:v1.1.0
+        image: quay.io/rh-ee-eshanks/brix-pizza:1.2.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
