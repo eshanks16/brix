@@ -124,7 +124,7 @@ spec:
     spec:
       accessModes:
       - ReadWriteOnce
-      storageClassName: px-csi-db
+      storageClassName: lvms-vg1
       resources:
         requests:
           storage: 10Gi
