@@ -1,4 +1,4 @@
-.PHONY: help test test-verbose test-coverage run build clean docker-build
+.PHONY: help test test-verbose test-coverage run build clean image-build image-run
 
 help: ## Show this help message
 	@echo 'Usage: make [target]'
@@ -35,11 +35,11 @@ clean: ## Clean build artifacts and test files
 	@rm -rf db/
 	@echo "Clean complete"
 
-docker-build: ## Build Docker image
-	@echo "Building Docker image..."
-	@docker build -t brix-pizza:latest .
-	@echo "Docker image built: brix-pizza:latest"
+image-build: ## Build the container image with Podman
+	@echo "Building container image..."
+	@podman build -t brix-pizza:latest -f Containerfile .
+	@echo "Container image built: brix-pizza:latest"
 
-docker-run: ## Run Docker container locally
-	@echo "Running Docker container..."
-	@docker run -p 8080:8080 --rm brix-pizza:latest
+image-run: ## Run the container image locally with Podman
+	@echo "Running container..."
+	@podman run -p 8080:8080 --rm brix-pizza:latest
