@@ -5,6 +5,43 @@ All notable changes to Brix Pizza will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-26
+
+### Changed
+
+- Renamed `Dockerfile` to `Containerfile`; builds now use Podman
+  (`make image-build`, `make image-run`)
+- Build stage now uses the Red Hat UBI 10 Go Toolset image
+  (`registry.access.redhat.com/ubi10/go-toolset:1.27.5`)
+- Runtime stage now uses the Red Hat Hardened Images core-runtime image
+  (`registry.access.redhat.com/hi/core-runtime:2.43`), a minimal glibc base
+  with about 30 packages and no package manager
+- Final image is about 59 MB, down from about 153 MB on UBI 9 minimal
+- Go toolchain 1.26.12 -> 1.27.5; CI now tests with Go 1.27
+- Container runs as the image's built-in non-root user (uid 65532)
+
+### Removed
+
+- Container `HEALTHCHECK`; the runtime image has no `wget` to run it.
+  Kubernetes liveness and readiness probes on `/health/live` and
+  `/health/ready` are unchanged
+
+## [1.2.0] - 2026-12-24
+
+### Security
+
+- Go toolchain 1.26.4 -> 1.26.12, fixing 26 standard library
+  vulnerabilities reported by govulncheck
+- Upgraded Go modules, including `golang.org/x/crypto` v0.62.0,
+  `go-sql-driver/mysql` v1.11.0 and `mattn/go-sqlite3` v1.14.55
+- Pinned the UBI 9 minimal base image to `9.9-1798010985`
+
+### Fixed
+
+- `.dockerignore` moved to the repository root so it applies to builds
+- Container now starts with SQLite when `DATABASE_URL` is not set
+- Deployment image tag (the previous `v1.1.0` tag did not exist on Quay)
+
 ## [1.1.0] - 2026-06-04
 
 ### Added
